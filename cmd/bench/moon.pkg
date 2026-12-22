@@ -1,0 +1,7 @@
+import {
+  "cauchyQ/moon-netflow" @netflow,
+}
+
+supported_targets = "js+native"
+
+pkgtype(kind: "executable")

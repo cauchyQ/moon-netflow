@@ -1,0 +1,9 @@
+import {
+  "cauchyQ/moon-netflow" @netflow,
+  "moonbitlang/core/env",
+  "moonbitlang/core/string",
+}
+
+supported_targets = "js"
+
+pkgtype(kind: "executable")
