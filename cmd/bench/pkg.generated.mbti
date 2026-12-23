@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "cauchyQ/moon-netflow/cmd/bench"
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Workload {
+  name : String
+  ms : Double
+  datagrams : Int32
+  records : Int32
+  malformed : Int32
+}
+
+// Type aliases
+
+// Traits

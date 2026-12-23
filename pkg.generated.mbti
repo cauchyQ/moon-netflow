@@ -1,0 +1,620 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "cauchyQ/moon-netflow"
+
+import {
+  "moonbitlang/core/buffer",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub const CAPTURE_MAGIC : String = "MOONFLOW1"
+
+pub const V5_HEADER_LEN : Int32 = 24
+
+pub const V5_MAX_COUNT : Int32 = 30
+
+pub const V5_RECORD_LEN : Int32 = 48
+
+pub const V9_HEADER_LEN : Int32 = 20
+
+pub const V9_MAX_FLOWSETS : Int32 = 64
+
+pub const V9_MAX_TEMPLATE_FIELDS : Int32 = 128
+
+pub fn address_pool() -> Array[String]
+
+pub fn aggregate_by(Array[FlowRecord], (FlowRecord) -> String) -> Array[TopEntry]
+
+pub fn all_scenarios(Int64) -> Array[Scenario] raise NetflowError
+
+pub fn audit_summary_json(AuditSummary) -> @json.Json
+
+pub fn avg_duration_ms(Array[FlowRecord]) -> Int64
+
+pub fn avg_packet_size(Array[FlowRecord]) -> Int64
+
+pub fn bucket_by_time(Array[FlowRecord], Int64) -> Array[TimeBucket]
+
+pub fn capture_datagram_count(Bytes) -> Int32 raise NetflowError
+
+pub fn capture_datagrams(Bytes) -> Array[Bytes] raise NetflowError
+
+pub fn cisco_field_spec(Int32) -> FieldSpec?
+
+pub fn conversation_matrix(Array[FlowRecord], Int32) -> Array[TopEntry]
+
+pub fn csv_cell(String) -> String
+
+pub fn data_record_count(TemplateRecord, Bytes) -> Int32 raise NetflowError
+
+pub fn decode_v5(Bytes) -> V5Datagram raise NetflowError
+
+pub fn decode_v9_frames(Bytes) -> V9Frames raise NetflowError
+
+pub fn decode_v9_records(TemplateRecord, Bytes) -> Array[FlowRecord] raise NetflowError
+
+pub fn describe_template_field(TemplateField) -> String
+
+pub fn duration_stats(Array[FlowRecord]) -> DurationStats
+
+pub fn duration_stats_json(DurationStats) -> @json.Json
+
+pub fn encode_v5(V5Datagram) -> Bytes
+
+pub fn encode_v5_record(FlowRecord) -> Bytes
+
+pub fn encode_v9_data_flowset(Int32, Array[Bytes]) -> Bytes
+
+pub fn encode_v9_datagram(V9Header, Array[FlowSet]) -> Bytes
+
+pub fn encode_v9_header(Int32, Int64, Int64, Int64, Int64) -> Bytes
+
+pub fn encode_v9_options_data_flowset(Int32, Array[Bytes]) -> Bytes
+
+pub fn encode_v9_options_template_flowset(TemplateRecord) -> Bytes
+
+pub fn encode_v9_options_template_flowset_many(Array[TemplateRecord]) -> Bytes
+
+pub fn encode_v9_row(TemplateRecord, Map[Int32, Bytes]) -> Bytes raise NetflowError
+
+pub fn encode_v9_template_flowset(Array[TemplateRecord]) -> Bytes
+
+pub fn engine_type_name(Int32) -> String
+
+pub fn enterprise_name(Int64) -> String
+
+pub fn enterprise_template(Int32) -> TemplateRecord
+
+pub fn enterprise_v9(Int64, Int32) -> Scenario raise NetflowError
+
+pub fn events_json_lines(Array[AuditEvent]) -> String
+
+pub fn field_description(Int32) -> String
+
+pub fn field_is_counter(Int32) -> Bool
+
+pub fn field_kind_name(FieldKind) -> String
+
+pub fn field_spec(Int32) -> FieldSpec?
+
+pub fn field_spec_for(TemplateField) -> FieldSpec?
+
+pub fn filter_records(Array[FlowRecord], FlowFilter) -> Array[FlowRecord]
+
+pub fn flow_size_histogram(Array[FlowRecord], Array[Int64]) -> Array[TopEntry]
+
+pub fn flowset_kind_name(FlowSet) -> String
+
+pub fn format_event(AuditEvent) -> String
+
+pub fn format_ipv4(Int64) -> String
+
+pub fn format_ipv6(Bytes) -> String raise NetflowError
+
+pub fn format_mac(Bytes) -> String raise NetflowError
+
+pub fn full_report_json(Array[FlowRecord], Int32, Int64) -> @json.Json
+
+pub fn hex_text(Bytes) -> String
+
+pub fn hex_uppercase(Bytes) -> String
+
+pub fn hexdump(Bytes) -> String
+
+pub fn icmp_flood_v9(Int64, Int32) -> Scenario raise NetflowError
+
+pub fn int64_json(Int64) -> @json.Json
+
+pub fn interface_stats(Array[FlowRecord]) -> Array[TopEntry]
+
+pub fn ipv6_template(Int32) -> TemplateRecord
+
+pub fn ipv6_v9(Int64, Int32) -> Scenario raise NetflowError
+
+pub fn known_field_types() -> Array[Int32]
+
+pub fn limits_json(Limits) -> @json.Json
+
+pub fn mixed_versions(Int64, Int32) -> Scenario raise NetflowError
+
+pub fn output_interface_stats(Array[FlowRecord]) -> Array[TopEntry]
+
+pub fn parse_hex(String) -> Bytes?
+
+pub fn parse_ipv4(String) -> Int64
+
+pub fn parse_ipv6(String) -> Array[Int32]
+
+pub fn prefix_matches(String, String) -> Bool
+
+pub fn prom_escape(String) -> String
+
+pub fn protocol_distribution(Array[FlowRecord]) -> Array[TopEntry]
+
+pub fn protocol_name(Int32) -> String
+
+pub fn record_json(FlowRecord) -> @json.Json
+
+pub fn records_csv(Array[FlowRecord]) -> String
+
+pub fn records_json_lines(Array[FlowRecord]) -> String
+
+pub fn records_prometheus(Array[FlowRecord]) -> String
+
+pub fn render_table(Array[String], Array[Array[String]]) -> String
+
+pub fn reorder_v9(Int64, Int32) -> Scenario raise NetflowError
+
+pub fn replay_capture(Bytes, Parser) -> ReplayResult raise NetflowError
+
+pub fn replay_capture_with(Bytes, Parser, (Int32, Bytes) -> Unit) -> ReplayResult raise NetflowError
+
+pub fn replay_datagrams(Array[Bytes], Parser) -> ReplayResult
+
+pub fn replay_result_json(ReplayResult) -> @json.Json
+
+pub fn sampled_v9(Int64, Int32, Int64) -> Scenario raise NetflowError
+
+pub fn sampling_from_options(TemplateRecord, Bytes) -> SamplingInfo? raise NetflowError
+
+pub fn sampling_options_row(Int32, Int64, Int32) -> Bytes
+
+pub fn sampling_options_template(Int32) -> TemplateRecord
+
+pub fn scale_counter(Int64, Int64) -> Int64
+
+pub fn sequence_gap_v9(Int64, Int32) -> Scenario raise NetflowError
+
+pub fn split_option_records(TemplateRecord, Bytes) -> Array[Bytes] raise NetflowError
+
+pub fn stable_v5(Int64, Int32) -> Scenario
+
+pub fn stable_v9(Int64, Int32) -> Scenario raise NetflowError
+
+pub fn standard_template(Int32) -> TemplateRecord
+
+pub fn summarize(Array[FlowRecord]) -> TrafficSummary
+
+pub fn summarize_events(Array[AuditEvent]) -> AuditSummary
+
+pub fn summary_json(TrafficSummary) -> @json.Json
+
+pub fn summary_prometheus(TrafficSummary) -> String
+
+pub fn surge_v9(Int64, Int32) -> Scenario raise NetflowError
+
+pub fn tcp_flag_distribution(Array[FlowRecord]) -> Array[TopEntry]
+
+pub fn tcp_flags_text(Int32) -> String
+
+pub fn template_change_v9(Int64, Int32) -> Scenario raise NetflowError
+
+pub fn template_option_width(TemplateRecord) -> Int32
+
+pub fn template_retransmit_v9(Int64, Int32) -> Scenario raise NetflowError
+
+pub fn template_scope_width(TemplateRecord) -> Int32
+
+pub fn template_summary(TemplateRecord) -> String
+
+pub fn template_text(TemplateRecord) -> String
+
+pub fn template_width(TemplateRecord) -> Int32
+
+pub fn templates_equal(TemplateRecord, TemplateRecord) -> Bool
+
+pub fn time_buckets_json(Array[TimeBucket]) -> @json.Json
+
+pub fn top_by_octets(Array[FlowRecord], Int32) -> Array[TopEntry]
+
+pub fn top_by_packets(Array[FlowRecord], Int32) -> Array[TopEntry]
+
+pub fn top_csv(Array[TopEntry]) -> String
+
+pub fn top_json(Array[TopEntry]) -> @json.Json
+
+pub fn top_ports(Array[FlowRecord], Int32) -> Array[TopEntry]
+
+pub fn top_prometheus(String, Array[TopEntry]) -> String
+
+pub fn top_talkers(Array[FlowRecord], Int32) -> Array[TopEntry]
+
+pub fn top_targets(Array[FlowRecord], Int32) -> Array[TopEntry]
+
+pub fn v5_header_json(V5Datagram) -> @json.Json
+
+pub fn v5_sampled(Int64, Int32) -> Scenario
+
+pub fn v5_summary(V5Datagram) -> String
+
+pub fn v9_header_json(V9Header) -> @json.Json
+
+pub fn validate_capture(Bytes) -> Unit raise NetflowError
+
+pub fn value_bytes(Bytes) -> Bytes
+
+pub fn value_ipv4(String) -> Bytes
+
+pub fn value_ipv6(String) -> Bytes
+
+pub fn value_mac(String) -> Bytes
+
+pub fn value_str(String, Int32) -> Bytes
+
+pub fn value_u16(Int32) -> Bytes
+
+pub fn value_u32(Int64) -> Bytes
+
+pub fn value_u64(Int64) -> Bytes
+
+pub fn value_u8(Int32) -> Bytes
+
+pub fn version_of(Int32) -> Version?
+
+// Errors
+#derive(@debug.Debug)
+pub suberror NetflowError {
+  Truncated(Int32, Int32)
+  BadVersion(Int32)
+  BadCount(Int32)
+  BadLength(Int32, Int32)
+  DuplicateTemplate(Int32)
+  FieldCountTooMany(Int32)
+  BadFlowSetLength(Int32, Int32)
+  BadFieldLength(Int32, Int32)
+  BadScopeLength(Int32, Int32)
+}
+
+// Types and methods
+#derive(@debug.Debug)
+pub enum AuditEvent {
+  TemplateDefined(Int32, Int32)
+  SequenceGap(Int64, Int64)
+  MissingTemplate(Int32)
+  Malformed(String)
+  TemplateExpired(Int32)
+  TemplateEvicted(Int32)
+  SequenceReset(Int64, Int64)
+  TemplateConflict(Int32)
+  SamplingUpdated(Int64, Int32)
+}
+
+pub struct AuditLog {
+  events : Array[AuditEvent]
+}
+pub fn AuditLog::add(Self, AuditEvent) -> Unit
+pub fn AuditLog::clear(Self) -> Unit
+pub fn AuditLog::count(Self) -> Int32
+pub fn AuditLog::events(Self) -> Array[AuditEvent]
+pub fn AuditLog::new() -> Self
+
+pub struct AuditSummary {
+  mut templates_defined : Int32
+  mut sequence_gaps : Int32
+  mut sequence_resets : Int32
+  mut missing_templates : Int32
+  mut malformed : Int32
+  mut expired : Int32
+  mut evicted : Int32
+  mut conflicts : Int32
+  mut sampling_updates : Int32
+}
+
+pub struct CaptureWriter {
+  buf : @buffer.Buffer
+}
+pub fn CaptureWriter::add(Self, Bytes) -> Unit
+pub fn CaptureWriter::finish(Self) -> Bytes
+pub fn CaptureWriter::new() -> Self
+
+pub struct DurationStats {
+  flows : Int32
+  min_ms : Int64
+  max_ms : Int64
+  total_ms : Int64
+}
+
+pub struct ExportStats {
+  mut datagrams : Int32
+  mut records : Int32
+  mut bytes : Int32
+  mut sequence_gaps : Int32
+  mut malformed : Int32
+  mut unknown_templates : Int32
+  mut v5_datagrams : Int32
+  mut v9_datagrams : Int32
+}
+pub fn ExportStats::describe(Self) -> String
+pub fn ExportStats::json(Self) -> @json.Json
+
+pub struct ExporterTable {
+  mut keys : Array[String]
+  mut parsers : Array[Parser]
+  idle_ms : Int64
+  mut purged : Int32
+}
+pub fn ExporterTable::aggregate_stats(Self) -> ExportStats
+pub fn ExporterTable::count(Self) -> Int32
+pub fn ExporterTable::exporters_json(Self) -> @json.Json
+pub fn ExporterTable::feed(Self, String, Bytes) -> Array[FlowRecord]
+pub fn ExporterTable::keys(Self) -> Array[String]
+pub fn ExporterTable::new(idle_ms? : Int64) -> Self
+pub fn ExporterTable::parser(Self, String) -> Parser
+pub fn ExporterTable::purge_idle(Self, Int64) -> Int32
+pub fn ExporterTable::purged_count(Self) -> Int32
+pub fn ExporterTable::remove(Self, String) -> Bool
+pub fn ExporterTable::state_json(Self) -> @json.Json
+
+pub enum FieldKind {
+  U8
+  U16
+  U32
+  U64
+  Ipv4
+  Ipv6
+  Mac
+  VarString
+  Raw
+}
+
+pub struct FieldSpec {
+  name : String
+  length : Int32
+  kind : FieldKind
+}
+pub fn FieldSpec::new(String, Int32, FieldKind) -> Self
+
+pub struct FlowFilter {
+  mut src_prefix : String
+  mut dst_prefix : String
+  protocols : Array[Int32]
+  mut src_port_min : Int32
+  mut src_port_max : Int32
+  mut dst_port_min : Int32
+  mut dst_port_max : Int32
+  mut min_octets : Int64
+  mut min_packets : Int64
+  mut tcp_flags_any : Int32
+}
+pub fn FlowFilter::dst(Self, String) -> Self
+pub fn FlowFilter::dst_ports(Self, Int32, Int32) -> Self
+pub fn FlowFilter::json(Self) -> @json.Json
+pub fn FlowFilter::matches(Self, FlowRecord) -> Bool
+pub fn FlowFilter::min_octets(Self, Int64) -> Self
+pub fn FlowFilter::min_packets(Self, Int64) -> Self
+pub fn FlowFilter::new() -> Self
+pub fn FlowFilter::protocol(Self, Int32) -> Self
+pub fn FlowFilter::src(Self, String) -> Self
+pub fn FlowFilter::src_ports(Self, Int32, Int32) -> Self
+pub fn FlowFilter::tcp_flags(Self, Int32) -> Self
+
+pub struct FlowRecord {
+  mut src_addr : String
+  mut dst_addr : String
+  mut next_hop : String
+  mut input_if : Int32
+  mut output_if : Int32
+  mut packets : Int64
+  mut octets : Int64
+  mut first_ms : Int64
+  mut last_ms : Int64
+  mut src_port : Int32
+  mut dst_port : Int32
+  mut tcp_flags : Int32
+  mut protocol : Int32
+  mut tos : Int32
+  mut src_as : Int32
+  mut dst_as : Int32
+  mut src_mask : Int32
+  mut dst_mask : Int32
+  extra : Map[Int32, Bytes]
+}
+pub fn FlowRecord::address_family(Self) -> Int32
+pub fn FlowRecord::bytes_per_second(Self) -> Double
+pub fn FlowRecord::conversation_key(Self) -> String
+pub fn FlowRecord::duration_ms(Self) -> Int64
+pub fn FlowRecord::empty() -> Self
+pub fn FlowRecord::extra_fields(Self) -> Map[Int32, Bytes]
+pub fn FlowRecord::flow_key(Self) -> String
+pub fn FlowRecord::is_ipv6(Self) -> Bool
+pub fn FlowRecord::packets_per_second(Self) -> Double
+
+pub enum FlowSet {
+  Template(Array[TemplateRecord])
+  OptionsTemplate(Array[TemplateRecord])
+  Data(Int32, Bytes)
+}
+
+pub struct Lcg {
+  mut state : Int64
+}
+pub fn Lcg::new(Int64) -> Self
+pub fn Lcg::next(Self) -> Int64
+pub fn Lcg::next_int(Self, Int64) -> Int64
+pub fn[T] Lcg::pick(Self, Array[T]) -> T
+
+pub struct Limits {
+  datagram : Int32
+  template_fields : Int32
+  templates : Int32
+  flowsets : Int32
+  field_length : Int32
+}
+pub fn Limits::default() -> Self
+pub fn Limits::describe(Self) -> String
+pub fn Limits::lenient() -> Self
+pub fn Limits::strict() -> Self
+pub fn Limits::validate_data_flowset(Self, TemplateRecord, Bytes) -> Unit raise NetflowError
+pub fn Limits::validate_datagram(Self, Bytes) -> Unit raise NetflowError
+pub fn Limits::validate_template(Self, TemplateRecord) -> Unit raise NetflowError
+pub fn Limits::validate_v9_frames(Self, V9Frames) -> Unit raise NetflowError
+
+pub struct Parser {
+  mut cache : TemplateCache
+  mut limits : Limits
+  mut stats : ExportStats
+  audit : AuditLog
+  mut last_sequence : Int64
+  mut have_sequence : Bool
+  mut sampling_interval : Int64
+  mut sampling_algorithm : Int32
+  mut sys_uptime_ms : Int64
+}
+pub fn Parser::audit_events(Self) -> Array[AuditEvent]
+pub fn Parser::feed(Self, Bytes) -> Array[FlowRecord]
+pub fn Parser::new() -> Self
+pub fn Parser::new_with(Limits, Int32) -> Self
+pub fn Parser::reset(Self) -> Unit
+pub fn Parser::sampling_algorithm(Self) -> Int32
+pub fn Parser::sampling_interval(Self) -> Int64
+pub fn Parser::state_json(Self) -> @json.Json
+pub fn Parser::stats(Self) -> ExportStats
+pub fn Parser::sys_uptime_ms(Self) -> Int64
+pub fn Parser::template_stats(Self) -> TemplateStats
+
+pub struct ReplayResult {
+  datagrams : Int32
+  records : Int32
+  malformed : Int32
+  decoded : Array[FlowRecord]
+}
+
+pub struct SamplingInfo {
+  interval : Int64
+  algorithm : Int32
+}
+
+pub struct Scenario {
+  name : String
+  datagrams : Array[Bytes]
+}
+
+pub struct TemplateCache {
+  entries : Map[Int32, TemplateRecord]
+  expiry : Map[Int32, Int64]
+  mut hits : Int32
+  mut misses : Int32
+  mut redefinitions : Int32
+  mut expirations : Int32
+  mut evictions : Int32
+  mut retransmissions : Int32
+  max_templates : Int32
+  mut last_evicted_id : Int32
+}
+pub fn TemplateCache::contains(Self, Int32) -> Bool
+pub fn TemplateCache::count(Self) -> Int32
+pub fn TemplateCache::expire(Self, Int64) -> Int32
+pub fn TemplateCache::expire_with_ids(Self, Int64) -> Array[Int32]
+pub fn TemplateCache::known_ids(Self) -> Array[Int32]
+pub fn TemplateCache::last_evicted(Self) -> Int32
+pub fn TemplateCache::lookup(Self, Int32) -> TemplateRecord?
+pub fn TemplateCache::new(max_templates? : Int32) -> Self
+pub fn TemplateCache::register(Self, TemplateRecord, Int64, Int64) -> Unit raise NetflowError
+pub fn TemplateCache::remaining_ttl(Self, Int32, Int64) -> Int64
+pub fn TemplateCache::stats(Self) -> TemplateStats
+pub fn TemplateCache::usage_ratio(Self) -> Double
+
+pub struct TemplateField {
+  field_type : Int32
+  length : Int32
+  enterprise : Int64
+}
+
+pub struct TemplateRecord {
+  template_id : Int32
+  scope_len : Int32
+  fields : Array[TemplateField]
+}
+
+pub struct TemplateStats {
+  templates : Int32
+  hits : Int32
+  misses : Int32
+  redefinitions : Int32
+  expirations : Int32
+  evictions : Int32
+  retransmissions : Int32
+}
+
+pub struct TimeBucket {
+  start_ms : Int64
+  mut flows : Int32
+  mut packets : Int64
+  mut octets : Int64
+}
+
+pub struct TopEntry {
+  key : String
+  mut packets : Int64
+  mut octets : Int64
+  mut flows : Int32
+}
+
+pub struct TrafficSummary {
+  flows : Int32
+  packets : Int64
+  octets : Int64
+  first_ms : Int64
+  last_ms : Int64
+}
+
+pub struct V5Datagram {
+  version : Int32
+  count : Int32
+  sys_uptime_ms : Int64
+  unix_secs : Int64
+  unix_nsecs : Int64
+  flow_sequence : Int64
+  engine_type : Int32
+  engine_id : Int32
+  sampling_raw : Int32
+  records : Array[FlowRecord]
+}
+pub fn V5Datagram::records(Self) -> Array[FlowRecord]
+pub fn V5Datagram::sampling_interval(Self) -> Int32
+pub fn V5Datagram::sampling_mode(Self) -> Int32
+pub fn V5Datagram::sampling_mode_text(Self) -> String
+
+pub struct V9Frames {
+  header : V9Header
+  flowsets : Array[FlowSet]
+}
+
+pub struct V9Header {
+  version : Int32
+  count : Int32
+  sys_uptime_ms : Int64
+  unix_secs : Int64
+  sequence : Int64
+  source_id : Int64
+}
+
+pub enum Version {
+  V5
+  V9
+}
+
+// Type aliases
+
+// Traits
