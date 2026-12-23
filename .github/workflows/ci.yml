@@ -1,0 +1,39 @@
+name: CI
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Set up MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - run: moon version --all
+      - run: moon fmt --check
+      - run: moon check --deny-warn
+      - run: moon build --deny-warn
+      - run: moon test --deny-warn
+      - run: moon check --target js --deny-warn
+      - run: moon test --target js --deny-warn
+      - run: moon run --target js cmd/main -- parse examples/v5-simple.bin > v5.jsonl
+      - run: python tools/oracle.py check examples/v5-simple.bin v5.jsonl
+      - run: moon run --target js cmd/main -- mkv9 smoke.cap stable 200 42
+      - run: moon run --target js cmd/main -- replay smoke.cap
+      - run: moon run --target js cmd/main -- replay smoke.cap --records > smoke.jsonl
+      - run: python tools/oracle.py check-capture smoke.cap smoke.jsonl
+      - run: moon run --target js cmd/main -- report smoke.cap 5 json
+      - run: moon run --target js cmd/main -- stats smoke.cap
+      - run: moon run --target js cmd/main -- export smoke.cap prom
+      - run: moon run --target js cmd/main -- fields
+      - run: moon run --target js cmd/main -- version
+      - run: moon run --target js cmd/bench
+      - run: moon info
+      - run: git diff --stat -- '*.mbti'
