@@ -90,6 +90,7 @@ test "编码器构造 v9 数据报并解析" {
 - 固定工作负载基准：`moon run --target js cmd/bench`（10000 条记录回放 + 报告聚合 + IPv6 解码）
 
 完整验证记录见 [docs/VERIFICATION.md](docs/VERIFICATION.md)，开发历程见 [docs/JOURNEY.md](docs/JOURNEY.md)，变更记录见 [CHANGELOG.md](CHANGELOG.md)。
+演示录屏见 [docs/demo.gif](https://github.com/cauchyQ/moon-netflow/blob/main/docs/demo.gif)（文字记录 [docs/DEMO.md](https://github.com/cauchyQ/moon-netflow/blob/main/docs/DEMO.md)）。
 
 ## 许可
 
