@@ -11,7 +11,7 @@ MoonNetFlow 是纯 MoonBit 的 NetFlow v5/v9 流记录解析与采集库。路�
 ## 安装
 
 ```sh
-moon add cauchyQ/moon-netflow@0.1.0
+moon add cauchyQ/moon-netflow@0.1.1
 ```
 
 ## 功能范围
