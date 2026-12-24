@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.1.3] - 2026-12-23
+
+### Added
+- 终端演示：`docs/DEMO.md`（真实运行记录）与 `docs/demo.gif`（终端风格动画，`tools/make_demo_gif.py` 可复现）；README 新增「演示」章节
+- README 链接开发历程、变更记录与演示
+
+### Changed
+- `cmd/bench` 毫秒输出保留 1 位小数
+
 ## [0.1.2] - 2026-12-23
 
 ### Added
