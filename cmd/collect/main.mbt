@@ -1,5 +1,6 @@
 ///|
-/// UDP 采集入口（仅 native 后端）：监听端口，逐条输出 JSON 行。
+/// UDP 采集入口（仅 native 后端）：监听端口，按来源导出器分会话解析，
+/// 逐条输出 JSON 行。
 ///
 /// 用法：
 ///   moon run cmd/collect -- <端口> [上限]
@@ -23,24 +24,25 @@ async fn collect_cmd(port : Int32, limit : Int32) -> Int32 {
   @stdio.stderr.text.write_string(
     "监听 0.0.0.0:\{port}，最多接收 \{limit} 个数据报\n",
   )
-  let parser = @netflow.Parser::new()
+  // 按来源地址隔离导出器会话：每台设备的模板与序号空间相互独立
+  let table = @netflow.ExporterTable::new()
   let mut received = 0
   while received < limit {
-    let (datagram, _source) = server.recv() catch {
+    let (datagram, source) = server.recv() catch {
       e => {
         @stdio.stderr.text.write_string("接收失败: \{Repr(e)}\n")
         continue
       }
     }
     received += 1
-    let records = parser.feed(datagram)
+    let records = table.feed(source.to_string(), datagram)
     for r in records {
       println(@netflow.record_json(r).stringify())
     }
   }
-  let stats = parser.stats()
+  let stats = table.aggregate_stats()
   @stdio.stderr.text.write_string(
-    "收到 \{stats.datagrams} 个数据报，解码 \{stats.records} 条记录，畸形 \{stats.malformed}，序号缺口 \{stats.sequence_gaps}，未知模板 \{stats.unknown_templates}\n",
+    "收到 \{stats.datagrams} 个数据报（\{table.count()} 个导出器），解码 \{stats.records} 条记录，畸形 \{stats.malformed}，序号缺口 \{stats.sequence_gaps}，未知模板 \{stats.unknown_templates}\n",
   )
   0
 }

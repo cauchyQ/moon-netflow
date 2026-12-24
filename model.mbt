@@ -298,3 +298,16 @@ pub fn FlowRecord::extra_fields(self : FlowRecord) -> Map[Int32, Bytes] {
   }
   copy
 }
+
+///|
+/// 按采样间隔原地还原本条记录的包数与字节数（interval <= 1 时不变）。
+/// 导出端按间隔 interval 采样时，真实流量 ≈ 观测值 × interval。
+pub fn FlowRecord::scale_by_sampling(
+  self : FlowRecord,
+  interval : Int64,
+) -> Unit {
+  if interval > 1L {
+    self.packets = self.packets * interval
+    self.octets = self.octets * interval
+  }
+}
