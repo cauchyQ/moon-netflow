@@ -2,3 +2,8 @@ import {
   "moonbitlang/core/encoding/utf8",
   "moonbitlang/core/string",
 }
+
+import {
+  "moonbitlang/core/quickcheck",
+  "cauchyQ/moon-netflow" @netflow,
+} for "test"

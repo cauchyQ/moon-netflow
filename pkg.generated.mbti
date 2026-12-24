@@ -441,6 +441,7 @@ pub fn FlowRecord::extra_fields(Self) -> Map[Int32, Bytes]
 pub fn FlowRecord::flow_key(Self) -> String
 pub fn FlowRecord::is_ipv6(Self) -> Bool
 pub fn FlowRecord::packets_per_second(Self) -> Double
+pub fn FlowRecord::scale_by_sampling(Self, Int64) -> Unit
 
 pub enum FlowSet {
   Template(Array[TemplateRecord])

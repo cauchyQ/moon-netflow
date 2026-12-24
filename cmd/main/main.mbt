@@ -110,7 +110,12 @@ fn replay_cmd_records(path : String) -> Int32 {
 }
 
 ///|
-fn report_cmd(path : String, top_n : Int32, format : String) -> Int32 {
+fn report_cmd(
+  path : String,
+  top_n : Int32,
+  format : String,
+  scale : Bool,
+) -> Int32 {
   let bytes = match read_file_bytes(path) {
     Some(b) => b
     None => {
@@ -127,6 +132,15 @@ fn report_cmd(path : String, top_n : Int32, format : String) -> Int32 {
     }
   }
   let records = result.decoded
+  // --scale：按选项记录提取的采样间隔还原计数器（报告单列采样信息）
+  if scale {
+    let iv = parser.sampling_interval()
+    if iv > 1L {
+      for r in records {
+        r.scale_by_sampling(iv)
+      }
+    }
+  }
   let summary = @netflow.summarize(records)
   let by_octets = @netflow.top_by_octets(records, top_n)
   let by_packets = @netflow.top_by_packets(records, top_n)
@@ -250,8 +264,8 @@ fn usage() -> String {
     #|                                               解析单个数据报（v5/v9 自动识别），输出 JSON 行
     #|  moon run --target js cmd/main -- replay <捕获文件>
     #|                                               回放捕获文件（MOONFLOW1 格式），输出汇总
-    #|  moon run --target js cmd/main -- report <文件> [top-n] [json|table]
-    #|                                               聚合报告：Top-N 与协议分布
+    #|  moon run --target js cmd/main -- report <文件> [top-n] [json|table] [--scale]
+    #|                                               聚合报告：Top-N 与协议分布；--scale 按采样率还原计数
     #|  moon run --target js cmd/main -- stats <捕获文件>
     #|                                               解析统计 + 模板缓存 + 审计摘要（JSON）
     #|  moon run --target js cmd/main -- audit <捕获文件>
@@ -423,15 +437,19 @@ fn main {
     ["parse", path] => @env.exit(read_file(path))
     ["replay", path, "--records"] => @env.exit(replay_cmd_records(path))
     ["replay", path] => @env.exit(replay_cmd(path))
+    ["report", path, top_n, format, "--scale"] => {
+      let n = parse_int(top_n, "top-n")
+      @env.exit(report_cmd(path, n, format, true))
+    }
     ["report", path, top_n, format] => {
       let n = parse_int(top_n, "top-n")
-      @env.exit(report_cmd(path, n, format))
+      @env.exit(report_cmd(path, n, format, false))
     }
     ["report", path, top_n] => {
       let n = parse_int(top_n, "top-n")
-      @env.exit(report_cmd(path, n, "table"))
+      @env.exit(report_cmd(path, n, "table", false))
     }
-    ["report", path] => @env.exit(report_cmd(path, 10, "table"))
+    ["report", path] => @env.exit(report_cmd(path, 10, "table", false))
     ["mkv9", path, name, records, seed] => {
       let n = parse_int(records, "记录数")
       let s : Int64 = @string.from_str(seed) catch {
