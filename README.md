@@ -8,6 +8,13 @@ MoonNetFlow 是纯 MoonBit 的 NetFlow v5/v9 流记录解析与采集库。路�
 
 > Mooncakes 发布页使用同内容的 [README.mbt.md](README.mbt.md)（含 `moon check` 可校验的代码块）。
 
+## 演示
+
+![终端演示：生成 sampled 场景 → 回放 → Python 独立 oracle 逐字段核对 → --scale 采样还原报告 → 基准](docs/demo.gif)
+
+真实终端录制（由 `python tools/make_demo_gif.py` 从 [docs/DEMO.md](docs/DEMO.md) 的真实输出渲染）。
+完整文字记录见 [docs/DEMO.md](docs/DEMO.md)。
+
 ## 安装
 
 ```sh
@@ -27,7 +34,7 @@ moon add cauchyQ/moon-netflow@0.1.2
 
 本期不做 IPFIX（v10）、sFlow、流存储与告警投递。
 
-## 安装与验证
+## 从源码构建与验证
 
 需要 MoonBit 工具链（0.1.20261207 或更高）。CLI 的 collect 子命令需要 UDP 支持。
 

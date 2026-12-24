@@ -114,7 +114,7 @@ fn main {
   for w in results {
     arr.push({
       "workload": w.name,
-      "ms": w.ms,
+      "ms": (w.ms * 10.0).to_int().to_double() / 10.0,
       "datagrams": w.datagrams,
       "records": w.records,
       "malformed": w.malformed,
