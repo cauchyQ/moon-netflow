@@ -11,7 +11,7 @@ MoonNetFlow 是纯 MoonBit 的 NetFlow v5/v9 流记录解析与采集库。路�
 ## 安装
 
 ```sh
-moon add cauchyQ/moon-netflow@0.1.1
+moon add cauchyQ/moon-netflow@0.1.2
 ```
 
 ## 功能范围
@@ -52,6 +52,9 @@ python tools/oracle.py check-capture demo.cap demo.jsonl
 
 # 聚合报告（Top-N）
 moon run --target js cmd/main -- report demo.cap 10 table
+
+# 采样导出（sampled 场景）：按选项记录提取的采样率还原计数
+moon run --target js cmd/main -- report demo.cap 10 table --scale
 
 # 解析统计 + 模板缓存 + 审计摘要
 moon run --target js cmd/main -- stats demo.cap
@@ -106,7 +109,9 @@ test "编码器构造 v9 数据报并解析" {
 - 流过滤器与多导出器会话：`filter.mbt`（前缀/端口/协议/阈值）与 `metrics.mbt`（按导出器隔离的解析表）
 - 固定工作负载基准：`moon run --target js cmd/bench`（10000 条记录回放 + 报告聚合 + IPv6 解码）
 
-完整验证记录见 [docs/VERIFICATION.md](docs/VERIFICATION.md)，设计文档见 [docs/DESIGN.md](docs/DESIGN.md)，项目申报书见 [moon-netflow-项目申报书.md](moon-netflow-项目申报书.md)。
+完整验证记录见 [docs/VERIFICATION.md](docs/VERIFICATION.md)，设计文档见 [docs/DESIGN.md](docs/DESIGN.md)，
+开发历程与心得见 [docs/JOURNEY.md](docs/JOURNEY.md)，变更记录见 [CHANGELOG.md](CHANGELOG.md)，
+项目申报书见 [moon-netflow-项目申报书.md](moon-netflow-项目申报书.md)。
 
 ## 许可
 

@@ -59,7 +59,7 @@ moon-netflow/
 
 | 文件 | 职责 | 行数 |
 | --- | --- | ---: |
-| model.mbt | 记录模型（五元组/计数/标志/速率）、协议名、错误类型、格式化 | 236 |
+| model.mbt | 记录模型（五元组/计数/标志/速率/采样还原）、协议名、错误类型、格式化 | 245 |
 | v5.mbt | v5 头+48 字节记录解码、采样模式解析、摘要与 JSON | 181 |
 | v9.mbt | 头解析、流集分帧、模板/数据/选项流解码、选项记录切分 | 269 |
 | fields.mbt | IANA 类型码字典（名称/宽度/描述/解码分派）+ Cisco 企业扩展子集 | 356 |
@@ -74,11 +74,11 @@ moon-netflow/
 | scenarios.mbt | 种子场景构造（稳定/采样/重传/重定义/乱序/突增/IPv6/企业/缺口等 13 种） | 507 |
 | metrics.mbt | 多导出器会话表：隔离解析、跨导出器聚合、空闲清理 | 129 |
 | filter.mbt | 流过滤器：IPv4/IPv6 前缀、端口区间、协议与阈值 | 178 |
-| wire.mbt | 大端读写器与 hexdump/十六进制工具 | 199 |
-| cmd/main | parse/replay/report/stats/audit/export/fields/mkv9 子命令 | 350 |
+| wire.mbt | 大端读写器与 hexdump/十六进制工具、数据报拼接 | 202 |
+| cmd/main | parse/replay/report/stats/audit/export/fields/mkv9 子命令 | 367 |
 | cmd/collect | native UDP 采集入口 | 67 |
 | cmd/bench | 固定工作负载基准（4 种负载计时） | 99 |
-| **合计** | | **4433** |
+| **合计** | | **4462** |
 
 字段字典（fields.mbt）是最大单文件之一：v9 的实用价值正体现在字段覆盖上，每个字段条目含类型码、名称、固定/变长、语义描述与解码分派，是真实数据而非凑行数。
 
@@ -88,7 +88,7 @@ moon-netflow/
 - **独立核对**：`tools/oracle.py` 用 Python 独立实现 v5/v9 解码，对同一批向量逐字段比对（CI 强制运行）
 - **畸形包**：截断头/记录、字段数超限、长度不匹配、模板 id 冲突、序号跳变，断言错误分类而非崩溃
 - **基准**：固定 10000 条记录负载，`moon bench` 排除随机生成与格式化；另有报告聚合与 IPv6 解码负载计时
-- **验收命令**：`moon check/test/build --deny-warn`（native+js）、`moon fmt --check`、CLI 冒烟 + oracle 核对（68 个测试全部通过）
+- **验收命令**：`moon check/test/build --deny-warn`（native+js）、`moon fmt --check`、CLI 冒烟 + oracle 核对（75 个测试：白盒 + 黑盒 + quickcheck 属性全部通过）
 
 ## 6. 里程碑
 
