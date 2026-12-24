@@ -15,6 +15,10 @@ MoonNetFlow 是纯 MoonBit 的 NetFlow v5/v9 流记录解析与采集库。路�
 
 ## 安装与验证
 
+```sh
+moon add cauchyQ/moon-netflow@0.1.0   # 作为依赖引入
+```
+
 需要 MoonBit 工具链（0.1.20261207 或更高）。CLI 的 collect 子命令需要 UDP 支持。
 
 ```sh
@@ -49,17 +53,28 @@ moon run cmd/collect -- 9996 1000
 
 ```mbt nocheck
 ///|
-test "解析一个 v9 数据报" {
-  // 由编码器构造：模板 + 数据流集
-  let datagram = concat_datagrams(
-    @netflow.encode_v9_template_flowset([@netflow.standard_template(256)]),
-    @netflow.encode_v9_data_flowset(256, [
-      @netflow.encode_v9_row(@netflow.standard_template(256), value_map()),
-    ]),
-  )
+test "编码器构造 v9 数据报并解析" {
+  let template = @netflow.standard_template(256)
+  let values : Map[Int32, Bytes] = {
+    1: @netflow.value_u32(1000L),
+    2: @netflow.value_u32(10L),
+    4: @netflow.value_u8(6),
+    7: @netflow.value_u16(12345),
+    11: @netflow.value_u16(443),
+    8: @netflow.value_ipv4("10.0.0.1"),
+    12: @netflow.value_ipv4("10.0.0.2"),
+    22: @netflow.value_u32(100L),
+    21: @netflow.value_u32(200L),
+  }
+  let row = @netflow.encode_v9_row(template, values)
+  let datagram = @netflow.concat_datagrams([
+    @netflow.encode_v9_header(2, 1000L, 1734931216L, 1L, 1L),
+    @netflow.encode_v9_template_flowset([template]),
+    @netflow.encode_v9_data_flowset(256, [row]),
+  ])
   let parser = @netflow.Parser::new()
   let records = parser.feed(datagram)
-  inspect(records.length(), content="1")
+  inspect(records[0].src_addr, content="10.0.0.1")
 }
 ```
 

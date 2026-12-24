@@ -42,6 +42,8 @@ pub fn capture_datagrams(Bytes) -> Array[Bytes] raise NetflowError
 
 pub fn cisco_field_spec(Int32) -> FieldSpec?
 
+pub fn concat_datagrams(Array[Bytes]) -> Bytes
+
 pub fn conversation_matrix(Array[FlowRecord], Int32) -> Array[TopEntry]
 
 pub fn csv_cell(String) -> String

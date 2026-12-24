@@ -340,3 +340,31 @@ test "hex_uppercase 大写十六进制" {
   raw.write_byte((0x0f).to_byte())
   assert_eq(hex_uppercase(raw.to_bytes()), "AB 0F")
 }
+
+///|
+/// README 示例：编码器构造 v9 数据报并解析。
+test "README 示例：编码器构造 v9 数据报并解析" {
+  let template = standard_template(256)
+  let values : Map[Int32, Bytes] = {
+    1: value_u32(1000L),
+    2: value_u32(10L),
+    4: value_u8(6),
+    7: value_u16(12345),
+    11: value_u16(443),
+    8: value_ipv4("10.0.0.1"),
+    12: value_ipv4("10.0.0.2"),
+    22: value_u32(100L),
+    21: value_u32(200L),
+  }
+  let row = encode_v9_row(template, values)
+  let datagram = concat_datagrams([
+    encode_v9_header(2, 1000L, 1734931216L, 1L, 1L),
+    encode_v9_template_flowset([template]),
+    encode_v9_data_flowset(256, [row]),
+  ])
+  let parser = Parser::new()
+  let records = parser.feed(datagram)
+  assert_eq(records.length(), 1)
+  assert_eq(records[0].src_addr, "10.0.0.1")
+  assert_eq(records[0].octets, 1000L)
+}

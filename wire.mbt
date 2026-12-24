@@ -271,3 +271,10 @@ fn pad4(text : String) -> String {
   buf.write_string(text)
   buf.to_string()
 }
+
+///|
+/// 把若干字节片拼接成一个数据报（配合 `encode_v9_*` / `encode_v5`
+/// 构造完整数据报）。
+pub fn concat_datagrams(parts : Array[Bytes]) -> Bytes {
+  concat(parts)
+}
