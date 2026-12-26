@@ -116,7 +116,8 @@ pub fn Limits::validate_data_flowset(
 
 ///|
 /// 上限转 JSON。
-pub fn limits_json(self : Limits) -> Json {
+pub fn limits_json(limits : Limits) -> Json {
+  let self = limits
   {
     "datagram": self.datagram,
     "template_fields": self.template_fields,

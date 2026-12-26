@@ -5,6 +5,16 @@ permissions:
   contents: read
 
 jobs:
+  rc1:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash -s -- '1.0.0-rc1+3c0520448'
+      - run: echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - run: moonc -v 2>&1 | grep -F '1.0.0-rc1'
+      - run: moon check --deny-warn
+      - run: moon build --deny-warn
+      - run: moon test --deny-warn
   checks:
     runs-on: ubuntu-latest
     steps:

@@ -74,7 +74,7 @@ pub fn TemplateCache::register(
   }
   if self.entries.length() >= self.max_templates &&
     !self.entries.contains(template.template_id) {
-    evict_oldest(self, now_ms)
+    self.evict_oldest(now_ms)
   }
   self.entries[template.template_id] = template
   self.expiry[template.template_id] = now_ms + ttl_ms
@@ -82,7 +82,7 @@ pub fn TemplateCache::register(
 
 ///|
 /// 逐出最早过期的一个模板（无论是否已过期）。
-fn evict_oldest(self : TemplateCache, now_ms : Int64) -> Unit {
+fn TemplateCache::evict_oldest(self : TemplateCache, now_ms : Int64) -> Unit {
   let mut oldest_id = -1
   let mut oldest_expiry = now_ms
   for id, _entry in self.entries {
